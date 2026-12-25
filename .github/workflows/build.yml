@@ -1,0 +1,16 @@
+name: Build Chikor for Windows
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install PyQt6 PyQt6-WebEngine pyinstaller
+      - run: pyinstaller --noconfirm --onefile --windowed --name Chikor Chikor.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Chikor-Windows
+          path: dist/Chikor.exe
